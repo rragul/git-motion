@@ -1,0 +1,115 @@
+.remotes-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--bg-secondary);
+}
+
+.remotes-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.remotes-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    height: 300px;
+}
+
+.remote-box {
+    background-color: var(--bg-primary);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    width: 200px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.box-icon {
+    color: var(--accent-cyan);
+    margin-bottom: var(--space-sm);
+}
+
+.remote-box h3 {
+    font-size: 1rem;
+    margin-bottom: var(--space-md);
+    color: var(--text-primary);
+}
+
+.commit-stack {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+}
+
+.commit {
+    width: 40px;
+    height: 10px;
+    background-color: var(--git-commit);
+    border-radius: 4px;
+}
+
+.connection-area {
+    width: 100px;
+    height: 200px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.connection-line {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background-color: var(--text-muted);
+    opacity: 0.2;
+    border-radius: 2px;
+}
+
+.transfer-packet {
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent-purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+.transfer-packet.push {
+    background-color: var(--accent-green);
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+}
+
+@media (max-width: 768px) {
+    .remotes-container {
+        flex-direction: column;
+        height: auto;
+        gap: var(--space-lg);
+    }
+
+    .connection-area {
+        width: 200px;
+        height: 100px;
+    }
+
+    .connection-line {
+        width: 100%;
+        height: 2px;
+    }
+
+    .transfer-packet {
+        transform: rotate(90deg);
+        /* Rotate arrows for horizontal layout if needed, but here we stacked vertically */
+    }
+}

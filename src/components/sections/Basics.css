@@ -1,0 +1,112 @@
+.basics-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--bg-primary);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.125rem;
+}
+
+.timeline-demo {
+    background-color: var(--bg-secondary);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.timeline-container {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    overflow-x: auto;
+    max-width: 100%;
+    min-height: 150px;
+}
+
+.timeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-width: 120px;
+}
+
+.node-circle {
+    width: 48px;
+    height: 48px;
+    background-color: var(--bg-primary);
+    border: 2px solid var(--git-commit);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--git-commit);
+    z-index: 2;
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.2);
+}
+
+.node-info {
+    margin-top: var(--space-sm);
+    text-align: center;
+}
+
+.commit-hash {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.commit-msg {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.node-connector {
+    position: absolute;
+    top: 24px;
+    /* Half of node-circle height */
+    left: 50%;
+    height: 2px;
+    background-color: var(--text-muted);
+    opacity: 0.3;
+    z-index: 1;
+    transform: translateX(24px);
+    /* Move start to edge of circle */
+}
+
+.demo-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.control-hint {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}

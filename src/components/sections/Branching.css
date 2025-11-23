@@ -1,0 +1,163 @@
+.branching-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--bg-secondary);
+}
+
+.branching-demo {
+    background-color: var(--bg-primary);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.mode-toggle {
+    display: flex;
+    gap: var(--space-sm);
+    background-color: var(--bg-secondary);
+    padding: var(--space-xs);
+    border-radius: var(--radius-md);
+}
+
+.graph-container {
+    position: relative;
+    width: 600px;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.branch-line {
+    position: relative;
+    height: 4px;
+    background-color: var(--text-muted);
+    opacity: 0.5;
+    margin: 40px 0;
+    border-radius: 2px;
+    width: 80%;
+}
+
+.branch-line.main {
+    background-color: var(--accent-blue);
+}
+
+.branch-line.feature {
+    background-color: var(--accent-purple);
+    margin-left: 100px;
+}
+
+.branch-line.feature.rebase {
+    margin-left: 250px;
+    /* Shifted for rebase visual */
+    transition: margin-left 0.5s ease-in-out;
+}
+
+.branch-label {
+    position: absolute;
+    left: -60px;
+    top: -10px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.commit-node {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--bg-primary);
+    border: 3px solid;
+    top: -8px;
+    z-index: 2;
+}
+
+/* Main Branch Nodes */
+.branch-line.main .commit-node {
+    border-color: var(--accent-blue);
+}
+
+.c1 {
+    left: 50px;
+}
+
+.c2 {
+    left: 150px;
+}
+
+.c3 {
+    left: 300px;
+}
+
+.merge-commit {
+    left: 450px;
+    border-color: var(--git-merge) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--git-merge);
+}
+
+/* Feature Branch Nodes */
+.branch-line.feature .commit-node {
+    border-color: var(--accent-purple);
+}
+
+.f1 {
+    left: 50px;
+}
+
+.f2 {
+    left: 150px;
+}
+
+.connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.path-split,
+.path-merge,
+.path-rebase {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.path-split {
+    stroke: var(--accent-purple);
+    opacity: 0.5;
+}
+
+.path-merge {
+    stroke: var(--git-merge);
+}
+
+.path-rebase {
+    stroke: var(--accent-purple);
+    stroke-dasharray: 5, 5;
+}
+
+.explanation {
+    text-align: center;
+    max-width: 500px;
+}
+
+.explanation h3 {
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.explanation p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}

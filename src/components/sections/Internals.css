@@ -1,0 +1,120 @@
+.internals-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--bg-primary);
+}
+
+.states-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.states-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    position: relative;
+    padding: var(--space-xl) 0;
+    width: 100%;
+    max-width: 900px;
+}
+
+.state-box {
+    background-color: var(--bg-secondary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    width: 200px;
+    text-align: center;
+    transition: all var(--transition-normal);
+    position: relative;
+    z-index: 1;
+}
+
+.state-box.active {
+    border-color: var(--accent-cyan);
+    background-color: rgba(34, 211, 238, 0.05);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(34, 211, 238, 0.1);
+}
+
+.state-box.working .state-icon {
+    color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.state-box.staging .state-icon {
+    color: var(--accent-purple);
+    background: rgba(168, 85, 247, 0.1);
+}
+
+.state-box.repo .state-icon {
+    color: var(--accent-green);
+    background: rgba(74, 222, 128, 0.1);
+}
+
+.state-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-sm);
+}
+
+.state-box h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.state-box p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.state-arrow {
+    color: var(--text-muted);
+    opacity: 0.3;
+}
+
+.moving-file {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Centered by default */
+    background-color: var(--bg-tertiary);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.controls {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+@media (max-width: 768px) {
+    .states-container {
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+
+    .state-arrow {
+        transform: rotate(90deg);
+    }
+
+    .moving-file {
+        display: none;
+        /* Hide animation on mobile for simplicity */
+    }
+}
